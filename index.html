@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mis XV Vico</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --azul:#ADC5D9;
+  --texto:#1D1F26;
+  --salmon:#F5AF90;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Playfair Display', serif;
+}
+
+body{
+  color:var(--texto);
+}
+
+/* ===== FONDO ===== */
+
+.bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url('foto.jpg') center/cover no-repeat;
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.65);
+  z-index:-1;
+}
+
+/* ===== PANTALLAS ===== */
+
+.screen{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px 20px;
+  text-align:center;
+}
+
+h1{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+/* ===== BOTONES ===== */
+
+.btn{
+  background:var(--salmon);
+  border:none;
+  padding:14px 28px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* ===== CONTADOR ===== */
+
+.countdown{
+  font-size:28px;
+  background:white;
+  padding:15px 25px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  margin-bottom:20px;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:var(--azul);
+  padding:25px;
+  border-radius:18px;
+  margin:15px 0;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.icon{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.card h3{
+  margin-bottom:10px;
+  letter-spacing:2px;
+}
+
+.highlight{
+  font-weight:600;
+  margin-top:8px;
+}
+
+/* ===== FORM ===== */
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+.submit{
+  margin-top:15px;
+  background:var(--salmon);
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  width:100%;
+}
+
+/* ===== FRASE ===== */
+
+.frase{
+  margin-top:25px;
+  background:white;
+  padding:18px 26px;
+  border-radius:14px;
+  font-size:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== MUSICA ===== */
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--salmon);
+  border:none;
+  padding:14px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- AUDIO -->
+<audio id="music" src="smooth.mp3" loop></audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- ===== PANTALLA 1 ===== -->
+
+<section class="screen" id="screen1">
+
+<h1>Mis XV Vico</h1>
+
+<iframe src="https://www.tickcounter.com/countdown/9513016/mis-xv-vico"
+style="border:none;width:300px;height:100px;"></iframe>
+
+<button class="btn" onclick="entrar()">Haz clic para continuar</button>
+
+</section>
+
+<!-- ===== PANTALLA 2 ===== -->
+
+<section class="screen" id="screen2" style="display:none;">
+
+<h1>Mis XV Vico</h1>
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>CUÁNDO</h3>
+<p>21 de marzo del 2026</p>
+<p>21:30 horas</p>
+<p class="highlight">SER PUNTUALES</p>
+</div>
+
+<div class="card">
+<div class="icon">🪩</div>
+<h3>DÓNDE</h3>
+<p>Misiones Paraná</p>
+
+<a href="https://maps.app.goo.gl/SjayDhcWphDfNdCm6?g_st=ic" target="_blank">
+<button class="btn">Cómo llegar</button>
+</a>
+</div>
+
+<div class="card">
+<div class="icon">💎</div>
+<h3>DRESS CODE</h3>
+<p>Elegante</p>
+</div>
+
+<div class="card">
+
+<h3>CONFIRMAR ASISTENCIA</h3>
+
+<form action="https://formsubmit.co/TUEMAIL@gmail.com" method="POST">
+
+<input type="text" name="Nombre" placeholder="Nombre y apellido" required>
+<input type="text" name="DNI" placeholder="DNI" required>
+
+<select name="Asistencia" required>
+<option value="">¿Asistís?</option>
+<option>Sí</option>
+<option>No</option>
+</select>
+
+<button class="submit">Enviar</button>
+
+</form>
+
+</div>
+
+<div class="frase">
+Te espero para compartir una noche inolvidable
+</div>
+
+</section>
+
+<script>
+
+let music = document.getElementById("music");
+
+/* ===== CONTADOR ===== */
+
+const targetDate = new Date("March 21, 2026 21:30:00").getTime();
+
+function updateCountdown(){
+
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML = "¡Llegó el día!";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+  const minutes = Math.floor((diff / (1000*60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    days + "d " +
+    hours + "h " +
+    minutes + "m " +
+    seconds + "s";
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* ===== FUNCIONES ===== */
+
+function entrar(){
+
+  document.getElementById("screen1").style.display="none";
+  document.getElementById("screen2").style.display="flex";
+
+  music.play().catch(()=>{});
+
+}
+
+function toggleMusic(){
+
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+
+}
+
+</script>
+
+</body>
+</html>
